@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaSave | Smart Water Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    color: #183344;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 15%, #b5e6e7 0%, transparent 35%),
+      radial-gradient(circle at 85% 75%, #c8dcf0 0%, transparent 35%),
+      linear-gradient(135deg, #dce5e9, #eef2f3, #d5e0e5);
+}
+
+header {
+    background: rgba(255,255,255,.35);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.7);
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #075985;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+nav a {
+    text-decoration: none;
+    color: #164e63;
+    font-weight: 600;
+    margin: 8px;
+}
+
+nav a:hover { color: #0891b2; }
+
+.glass {
+    background: rgba(255,255,255,.38);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.75);
+    box-shadow: 0 8px 30px rgba(30,64,85,.10);
+    border-radius: 18px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 8%;
+    margin: 25px;
+    color: #075985;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.btn {
+    border: none;
+    padding: 13px 24px;
+    background: linear-gradient(135deg,#0891b2,#075985);
+    color: white;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover { opacity: .85; }
+
+section { padding: 55px 7%; }
+
+.heading {
+    text-align: center;
+    color: #075985;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.about {
+    max-width: 850px;
+    text-align: center;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    padding: 25px;
+    text-align: center;
+}
+
+.card h3 {
+    color: #075985;
+    margin: 12px 0;
+}
+
+.card p { line-height: 1.7; }
+
+.icon { font-size: 38px; }
+
+.calculator, .contact-box, .poll-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-top: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #b8cbd2;
+    border-radius: 9px;
+    background: rgba(255,255,255,.65);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #0891b2;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 18px;
+    background: rgba(186,230,253,.6);
+    border-radius: 10px;
+    display: none;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    background: rgba(8,47,73,.92);
+    color: white;
+    padding: 30px;
+    line-height: 1.8;
+}
+
+/* PREMIUM LOGIN */
+
+.login-area {
+    padding: 55px 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    text-align: center;
+}
+
+.login-card h2 {
+    color: #075985;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    color: #476273;
+    margin-bottom: 15px;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 75px;
+}
+
+.show-password {
+    position: absolute;
+    right: 10px;
+    top: 18px;
+    border: none;
+    background: transparent;
+    color: #075985;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-card .btn {
+    width: 100%;
+}
+
+.login-message {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.user-panel {
+    display: none;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.logout-btn {
+    background: #b91c1c;
+}
+
+/* POLL */
+
+.poll-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin: 12px 0;
+    background: rgba(255,255,255,.5);
+    border: 1px solid #c5d5df;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.poll-option input {
+    width: 18px;
+    margin: 0;
+    accent-color: #0891b2;
+}
+
+.poll-option:hover {
+    background: rgba(186,230,253,.5);
+}
+
+.poll-option label {
+    margin: 0;
+    cursor: pointer;
+    flex: 1;
+}
+
+.poll-results {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+    .hero h1 { font-size: 30px; }
+    header { justify-content: center; }
+    nav { text-align: center; }
+    nav a { font-size: 13px; }
+    .login-card { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💧 AquaSave</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#login">Login</a>
+        <a href="#poll">Poll</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero glass" id="home">
+    <h1>Smart Grey Water Management</h1>
+    <p>
+        Save Water, Reuse Water and Protect Our Environment.
+        AquaSave provides smart, affordable and sustainable
+        greywater management solutions for villages and communities.
+    </p>
+    <a href="#solutions" class="btn">Explore Solutions</a>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2 class="heading">About AquaSave</h2>
+    <div class="about glass" style="padding:30px">
+        <p>
+            Greywater is wastewater generated from bathing,
+            washing clothes and kitchen activities.
+            It can be treated and reused for gardening,
+            cleaning and other suitable non-drinking purposes.
+        </p>
+        <br>
+        <p>
+            AquaSave focuses on affordable water management,
+            compact treatment systems and better water use
+            in villages and communities.
+        </p>
+    </div>
+</section>
+
+<!-- 3R -->
+
+<section>
+    <h2 class="heading">Our 3R Water Strategy</h2>
+    <div class="cards">
+        <div class="card glass">
+            <div class="icon">🚿</div>
+            <h3>Reduce</h3>
+            <p>Reduce unnecessary water usage and prevent wastage.</p>
+        </div>
+        <div class="card glass">
+            <div class="icon">♻️</div>
+            <h3>Reuse</h3>
+            <p>Treat suitable greywater and reuse it safely.</p>
+        </div>
+        <div class="card glass">
+            <div class="icon">🌱</div>
+            <h3>Recharge</h3>
+            <p>Support safe groundwater recharge where suitable.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTIONS -->
+
+<section id="solutions">
+    <h2 class="heading">Smart Solutions</h2>
+    <div class="cards">
+        <div class="card glass">
+            <div class="icon">🏠</div>
+            <h3>Household Treatment</h3>
+            <p>Low-cost household greywater treatment systems.</p>
+        </div>
+        <div class="card glass">
+            <div class="icon">🏘️</div>
+            <h3>Community Management</h3>
+            <p>Shared treatment systems for villages.</p>
+        </div>
+        <div class="card glass">
+            <div class="icon">🌧️</div>
+            <h3>Flood Management</h3>
+            <p>Planned drainage and safe excess-water bypass.</p>
+        </div>
+        <div class="card glass">
+            <div class="icon">📦</div>
+            <h3>Modular System</h3>
+            <p>Compact units that can be expanded when required.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CALCULATOR -->
+
+<section id="calculator">
+    <h2 class="heading">Water Saving Calculator</h2>
+    <div class="calculator glass">
+        <label>Number of Family Members</label>
+        <input type="number" id="people" min="1" max="1000"
+        placeholder="Enter family members">
+
+        <label>Greywater per Person (Litres/Day)</label>
+        <input type="number" id="water" min="1" max="500"
+        placeholder="Example: 50">
+
+        <label>Estimated Reuse Percentage</label>
+        <input type="number" id="reuse" min="0" max="100"
+        value="50">
+
+        <button class="btn" onclick="calculateWater()">
+            Calculate
+        </button>
+
+        <div class="result" id="result"></div>
+    </div>
+</section>
+
+<!-- PREMIUM LOGIN -->
+
+<section id="login">
+    <h2 class="heading">Premium Member Login</h2>
+
+    <div class="login-area">
+        <div class="login-card glass" id="loginCard">
+            <div style="font-size:45px">🔐</div>
+            <h2>Welcome to AquaSave</h2>
+            <p>Login or create a demo account</p>
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+            placeholder="Enter your email">
+
+            <label>Password</label>
+            <div class="password-wrap">
+                <input type="password" id="loginPassword"
+                placeholder="Enter password">
+                <button type="button" class="show-password"
+                onclick="togglePassword()">Show</button>
+            </div>
+
+            <button class="btn" onclick="loginUser()">Login</button>
+            <button class="btn" onclick="registerUser()"
+            style="background:#0f766e">Create Account</button>
+
+            <div class="login-message" id="loginMessage"></div>
+        </div>
+    </div>
+
+    <div class="user-panel glass" id="userPanel">
+        <h2>Welcome to AquaSave! 💧</h2>
+        <p id="welcomeText"></p>
+        <p>Your demo session is active.</p>
+        <button class="btn logout-btn" onclick="logoutUser()">
+            Logout
+        </button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <h2 class="heading">Contact / Feedback</h2>
+    <div class="contact-box glass">
+        <form id="contactForm">
+            <label>Your Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Message</label>
+            <textarea id="message" rows="4" required></textarea>
+
+            <button class="btn" type="submit">Submit Feedback</button>
+        </form>
+        <div class="result" id="contactResult"></div>
+    </div>
+</section>
+
+<!-- QUESTION POLL -->
+
+<section id="poll">
+    <h2 class="heading">💧 AquaSave Public Opinion Poll</h2>
+
+    <div class="poll-box glass">
+        <h3>Question 1: How can we save water?</h3>
+        <p>Select one correct option:</p>
+
+        <form id="pollForm">
+
+            <div class="poll-option">
+                <input type="radio" name="answer" id="a1"
+                value="a" required>
+                <label for="a1">Reuse treated greywater</label>
+            </div>
+
+            <div class="poll-option">
+                <input type="radio" name="answer" id="a2"
+                value="b">
+                <label for="a2">Waste clean water</label>
+            </div>
+
+            <div class="poll-option">
+                <input type="radio" name="answer" id="a3"
+                value="c">
+                <label for="a3">Keep taps open</label>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Answer
+            </button>
+        </form>
+
+        <div class="result" id="pollResult"></div>
+    </div>
+</section>
+
+<footer>
+    <h2>💧 AquaSave</h2>
+    <p>Save Water Today, Secure Tomorrow.</p>
+    <p>Smart Grey Water Management Project</p>
+    <p>© 2026 AquaSave | Educational Prototype</p>
+</footer>
+
+<script>
+
+// WATER CALCULATOR
+
+function calculateWater() {
+    const p = Number(document.getElementById("people").value);
+    const w = Number(document.getElementById("water").value);
+    const r = Number(document.getElementById("reuse").value);
+
+    if (!Number.isFinite(p) || !Number.isFinite(w) ||
+        !Number.isFinite(r) || p < 1 || p > 1000 ||
+        w < 1 || w > 500 || r < 0 || r > 100) {
+        alert("Please enter valid values.");
+        return;
+    }
+
+    const total = p * w;
+    const saved = total * r / 100;
+
+    const box = document.getElementById("result");
+    box.style.display = "block";
+    box.innerHTML = `
+        <h3>Calculation Result 💧</h3>
+        <p>Total Greywater: ${total} Litres/day</p>
+        <p>Estimated Reuse: ${saved} Litres/day</p>
+        <p>Monthly Reuse: ${saved * 30} Litres</p>
+    `;
+}
+
+// DEMO LOGIN
+// Accounts remain in memory only until the page is refreshed.
+
+const demoAccounts = new Map();
+
+function togglePassword() {
+    const field = document.getElementById("loginPassword");
+    const button = document.querySelector(".show-password");
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+function loginUser() {
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    if (!email || !password) {
+        message.textContent = "Please enter email and password.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (!demoAccounts.has(email) || demoAccounts.get(email) !== password) {
+        message.textContent = "Account not found or incorrect password. Create an account first.";
+        message.style.color = "red";
+        return;
+    }
+
+    showDashboard(email);
+}
+
+function registerUser() {
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.textContent = "Enter a valid email address.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent = "Password must have at least 8 characters.";
+        message.style.color = "red";
+        return;
+    }
+
+    if (demoAccounts.has(email)) {
+        message.textContent = "Account already exists. Please login.";
+        message.style.color = "red";
+        return;
+    }
+
+    demoAccounts.set(email, password);
+    message.textContent = "Demo account created! Now click Login.";
+    message.style.color = "green";
+}
+
+function showDashboard(email) {
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("userPanel").style.display = "block";
+    document.getElementById("welcomeText").textContent =
+        "Logged in as: " + email;
+}
+
+function logoutUser() {
+    document.getElementById("loginCard").style.display = "block";
+    document.getElementById("userPanel").style.display = "none";
+    document.getElementById("loginPassword").value = "";
+    document.getElementById("loginMessage").textContent =
+        "You have logged out.";
+}
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const box = document.getElementById("contactResult");
+    box.style.display = "block";
+    box.textContent = "Thank you! Your feedback was received in this demo.";
+
+    this.reset();
+});
+
+// POLL
+
+document.getElementById("pollForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const answer = document.querySelector('input[name="answer"]:checked');
+    const box = document.getElementById("pollResult");
+
+    if (!answer) {
+        alert("Please select an answer.");
+        return;
+    }
+
+    box.style.display = "block";
+
+    if (answer.value === "a") {
+        box.innerHTML = "✅ Correct! Reusing treated greywater helps save water.";
+    } else {
+        box.innerHTML = "❌ Not quite. The best answer is: Reuse treated greywater.";
+    }
+
+    this.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.disabled = true;
+    });
+
+    this.querySelector("button").disabled = true;
+    this.querySelector("button").textContent = "Answer Submitted";
+});
+
+</script>
+
+</body>
+</html>
